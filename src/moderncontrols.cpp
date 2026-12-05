@@ -10,6 +10,9 @@ extern FXint scaleint;
 // Threshold used to check if dark theme
 #define DARK_COLOR_THRESHOLD    125
 
+// Lightness factor for disabled text in dark theme
+#define DARK_DISABLED_TEXT_LIGHTNESS 1.3
+
 
 //
 // Specific functions and macros
@@ -69,9 +72,11 @@ static void drawGradientRectangle(FXDC& dc, FXColor upper, FXColor lower, int x,
         bb = (b1 << 16) + 32767;
         yy = 32767;
 
-        dr = (dr << 16) / n;
-        dg = (dg << 16) / n;
-        db = (db << 16) / n;
+        // Channel deltas can be negative; multiplication keeps their fixed-point
+        // scaling defined for both lighter and darker gradients.
+        dr = (dr * 65536) / n;
+        dg = (dg * 65536) / n;
+        db = (db * 65536) / n;
         dy = (h << 16) / n;
 
         do
@@ -319,7 +324,9 @@ long FXButton::onPaint(FXObject*, FXSelector, void* ptr)
             FXColor color;
             if ((rk + gk + bk) / 3 < DARK_COLOR_THRESHOLD)
             {
-                color = FXRGB(FXMIN(1.1 * r, 255), FXMIN(1.1 * g, 255), FXMIN(1.1 * b, 255));
+                color = FXRGB(FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * r, 255), 
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * g, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * b, 255));
             }
             else
             {
@@ -526,7 +533,9 @@ long FXCheckButton::onPaint(FXObject*, FXSelector, void* ptr)
             FXColor color;
             if ((rk + gk + bk) / 3 < DARK_COLOR_THRESHOLD)
             {
-                color = FXRGB(FXMIN(1.1 * r, 255), FXMIN(1.1 * g, 255), FXMIN(1.1 * b, 255));
+                color = FXRGB(FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * r, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * g, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * b, 255));
             }
             else
             {
@@ -1461,7 +1470,9 @@ long FXRadioButton::onPaint(FXObject*, FXSelector, void* ptr)
             FXColor color;
             if ((rk + gk + bk) / 3 < DARK_COLOR_THRESHOLD)
             {
-                color = FXRGB(FXMIN(1.1 * r, 255), FXMIN(1.1 * g, 255), FXMIN(1.1 * b, 255));
+                color = FXRGB(FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * r, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * g, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * b, 255));
             }
             else
             {
@@ -2390,7 +2401,9 @@ long FXMenuRadio::onPaint(FXObject*, FXSelector, void* ptr)
             FXColor color;
             if ((rk + gk + bk) / 3 < DARK_COLOR_THRESHOLD)
             {
-                color = FXRGB(FXMIN(1.1 * r, 255), FXMIN(1.1 * g, 255), FXMIN(1.1 * b, 255));
+                color = FXRGB(FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * r, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * g, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * b, 255));
             }
             else
             {
@@ -2548,7 +2561,9 @@ long FXMenuCheck::onPaint(FXObject*, FXSelector, void* ptr)
             FXColor color;
             if ((rk + gk + bk) / 3 < DARK_COLOR_THRESHOLD)
             {
-                color = FXRGB(FXMIN(1.1 * r, 255), FXMIN(1.1 * g, 255), FXMIN(1.1 * b, 255));
+                color = FXRGB(FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * r, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * g, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * b, 255));
             }
             else
             {
@@ -3666,7 +3681,9 @@ long FXMenuCommand::onPaint(FXObject*, FXSelector, void* ptr)
             FXColor color;
             if ((rk + gk + bk) / 3 < DARK_COLOR_THRESHOLD)
             {
-                color = FXRGB(FXMIN(1.1 * r, 255), FXMIN(1.1 * g, 255), FXMIN(1.1 * b, 255));
+                color = FXRGB(FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * r, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * g, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * b, 255));
             }
             else
             {
@@ -3853,7 +3870,9 @@ long FXLabel::onPaint(FXObject*, FXSelector, void* ptr)
             FXColor color;
             if ((rk + gk + bk) / 3 < DARK_COLOR_THRESHOLD)
             {
-                color = FXRGB(FXMIN(1.1 * r, 255), FXMIN(1.1 * g, 255), FXMIN(1.1 * b, 255));
+                color = FXRGB(FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * r, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * g, 255),
+                              FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * b, 255));
             }
             else
             {
@@ -3960,7 +3979,9 @@ long FXGroupBox::onPaint(FXObject*, FXSelector, void* ptr)
                 FXColor color;
                 if ((rk + gk + bk) / 3 < DARK_COLOR_THRESHOLD)
                 {
-                    color = FXRGB(FXMIN(1.1 * r, 255), FXMIN(1.1 * g, 255), FXMIN(1.1 * b, 255));
+                    color = FXRGB(FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * r, 255),
+                                  FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * g, 255),
+                                  FXMIN(DARK_DISABLED_TEXT_LIGHTNESS * b, 255));
                 }
                 else
                 {
